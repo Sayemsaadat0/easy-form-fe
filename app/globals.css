@@ -1,26 +1,202 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-dm-mono), ui-monospace, monospace;
+  --font-heading: var(--font-dm-mono), ui-monospace, monospace;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand */
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-lime-foreground: var(--brand-lime-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-foreground: var(--brand-ink-foreground);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-sky-deep: var(--brand-sky-deep);
+
+  /* Palette scales (design.md) */
+  --color-primary-50: #f0f8ff;
+  --color-primary-100: #e1f1ff;
+  --color-primary-200: #bbddfc;
+  --color-primary-300: #8cc5fa;
+  --color-primary-400: #55abf7;
+  --color-primary-500: #1e85d4;
+  --color-primary-600: #0073ca;
+  --color-primary-700: #005daf;
+  --color-primary-800: #004591;
+  --color-primary-900: #023b6c;
+  --color-primary-950: #0b1f3a;
+
+  --color-pistachio-50: #f7fde0;
+  --color-pistachio-100: #eefbc2;
+  --color-pistachio-200: #e2f891;
+  --color-pistachio-300: #d6f566;
+  --color-pistachio-400: #c9f14c;
+  --color-pistachio-500: #b4dc2e;
+  --color-pistachio-600: #8fb61c;
+  --color-pistachio-700: #6d8a16;
+  --color-pistachio-800: #526716;
+  --color-pistachio-900: #3f5017;
+
+  --color-ink-950: #040608;
+  --color-ink-900: #080e13;
+  --color-ink-800: #0b1014;
+  --color-ink-700: #0e1216;
+  --color-ink-600: #161e25;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0b1014;
+  --card: #ffffff;
+  --card-foreground: #0b1014;
+  --popover: #ffffff;
+  --popover-foreground: #0b1014;
+  --primary: #0073ca;
+  --primary-foreground: #fafafa;
+  --secondary: #eff0f1;
+  --secondary-foreground: #0b1014;
+  --muted: #f2f5f7;
+  --muted-foreground: #5e666c;
+  --accent: #e1f1ff;
+  --accent-foreground: #023b6c;
+  --destructive: #ef4444;
+  --border: #dfe2e5;
+  --input: #c5cacf;
+  --ring: #1e85d4;
+  --chart-1: #0073ca;
+  --chart-2: #55abf7;
+  --chart-3: #c9f14c;
+  --chart-4: #5e666c;
+  --chart-5: #0b1014;
+  --radius: 1.25rem;
+  --sidebar: #f7f8f9;
+  --sidebar-foreground: #0b1014;
+  --sidebar-primary: #0073ca;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #e1f1ff;
+  --sidebar-accent-foreground: #023b6c;
+  --sidebar-border: #dfe2e5;
+  --sidebar-ring: #1e85d4;
+
+  --brand-lime: #c9f14c;
+  --brand-lime-foreground: #0e1216;
+  --brand-ink: #0b1014;
+  --brand-ink-foreground: #f5f5f5;
+  --brand-sky: #1e85d4;
+  --brand-sky-deep: #005daf;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: #080e13;
+  --foreground: #f3f5f8;
+  --card: #161e25;
+  --card-foreground: #f3f5f8;
+  --popover: #161e25;
+  --popover-foreground: #f3f5f8;
+  --primary: #55abf7;
+  --primary-foreground: #070e16;
+  --secondary: #1e2830;
+  --secondary-foreground: #f3f5f8;
+  --muted: #1e2830;
+  --muted-foreground: #97a0a7;
+  --accent: #1f303b;
+  --accent-foreground: #f3f5f8;
+  --destructive: #f87171;
+  --border: #ffffff1f;
+  --input: #ffffff26;
+  --ring: #55abf7;
+  --chart-1: #55abf7;
+  --chart-2: #1e85d4;
+  --chart-3: #c9f14c;
+  --chart-4: #97a0a7;
+  --chart-5: #f3f5f8;
+  --sidebar: #161e25;
+  --sidebar-foreground: #f3f5f8;
+  --sidebar-primary: #55abf7;
+  --sidebar-primary-foreground: #070e16;
+  --sidebar-accent: #1f303b;
+  --sidebar-accent-foreground: #f3f5f8;
+  --sidebar-border: #ffffff1f;
+  --sidebar-ring: #55abf7;
+
+  --brand-ink: #040608;
+  --brand-sky: #2b99e7;
+  --brand-sky-deep: #004591;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility sky-backdrop {
+  background-color: var(--brand-sky);
+  background-image:
+    radial-gradient(60% 40% at 18% 88%, #fffffff2 0%, #ffffff80 38%, transparent 70%),
+    radial-gradient(55% 38% at 78% 92%, #ffffffeb 0%, #ffffff73 40%, transparent 72%),
+    radial-gradient(40% 26% at 50% 78%, #ffffffb3 0%, transparent 68%),
+    radial-gradient(34% 22% at 90% 62%, #ffffff73 0%, transparent 70%),
+    radial-gradient(30% 20% at 8% 58%, #fff6 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      var(--brand-sky-deep) 0%,
+      var(--brand-sky) 46%,
+      color-mix(in oklch, var(--brand-sky), white 34%) 100%
+    );
 }
