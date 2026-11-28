@@ -1,0 +1,42 @@
+
+echo '🏗️👷 Styling, testing and building your project before committing'
+
+# Check staged files
+npx --no -- lint-staged || (
+    echo '🤢🤮🤢🤮 Its FOKING RAW - Your styling looks disgusting. 🤢🤮🤢🤮
+Staged files Check Failed. Run npm run format, add changes and try commit again.'
+    exit 1
+)
+
+# Check Prettier standards
+npm run format || (
+    echo '🤢🤮🤢🤮 Its FOKING RAW - Your styling looks disgusting. 🤢🤮🤢🤮
+Prettier Check Failed. Run npm run format, add changes and try commit again.'
+    exit 1
+)
+
+# Check ESLint Standards
+npm run lint || (
+    echo '😤🏀👋😤 Get that weak shit out of here! 😤🏀👋😤
+ESLint Check Failed. Make the required changes listed above, add changes and try to commit again.'
+    exit 1
+)
+
+# Check TypeScript type check
+npm run type-check || (
+    echo '🤡😂❌🤡 Failed Type check. 🤡😂❌🤡
+Are you seriously trying to write that? Make the changes required above.'
+    exit 1
+)
+
+# If everything passes... Now we can build
+echo '🤔🤔🤔🤔... Alright.... Code looks good to me... Trying to build now. 🤔🤔🤔🤔'
+
+npm run build || (
+    echo '❌👷🔨❌ Better call Bob... Because your build failed ❌👷🔨❌
+Next build failed: View the errors above to see why.'
+    exit 1
+)
+
+# If everything passes... Now we can commit
+echo '✅✅✅✅ You win this time... I am committing this now. ✅✅✅✅'
