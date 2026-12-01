@@ -124,11 +124,11 @@ Not part of the brand palette, so these are standard defaults.
 
 ### 3.1 Font families
 
-One font family is used everywhere: **DM Mono**. DM Mono ships weights 300, 400 and 500 only, so never use semibold or bold.
+One font family is used everywhere: **DM Sans**. Use weights 300, 400 and 500 only, so never use semibold or bold.
 
 | Role                    | Font      | Fallback                  |
 | ----------------------- | --------- | ------------------------- |
-| Heading, body and label | `DM Mono` | `ui-monospace, monospace` |
+| Heading, body and label | `DM Sans` | `ui-sans-serif, system-ui, sans-serif` |
 
 ### 3.2 Font weights
 

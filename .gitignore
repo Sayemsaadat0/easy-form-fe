@@ -43,3 +43,8 @@ next-env.d.ts
 
 
 *sayem
+# playwright
+/e2e/.results/
+/e2e/screenshots/
+/playwright-report/
+/test-results/

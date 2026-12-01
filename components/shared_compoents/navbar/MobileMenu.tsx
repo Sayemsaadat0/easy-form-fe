@@ -12,25 +12,14 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { NAV_LINKS, SITE_NAME } from '@/lib/site';
-import { cn } from '@/lib/utils';
+import { NAV_LINKS, SITE_NAME, ROUTES } from '@/lib/site';
 import CtaButton from '../CtaButton';
 
-type MobileMenuProps = {
-  /** True while the navbar sits on top of the dark hero. */
-  onHero: boolean;
-};
-
-export default function MobileMenu({ onHero }: MobileMenuProps) {
+export default function MobileMenu() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon-lg"
-          className={cn('md:hidden', onHero && 'text-white hover:bg-white/10 hover:text-white')}
-          aria-label="Open menu"
-        >
+        <Button variant="ghost" size="icon-lg" className="md:hidden" aria-label="Open menu">
           <MenuIcon />
         </Button>
       </SheetTrigger>
@@ -52,7 +41,7 @@ export default function MobileMenu({ onHero }: MobileMenuProps) {
           ))}
         </nav>
         <SheetClose asChild>
-          <CtaButton href="/dashboard">Get started</CtaButton>
+          <CtaButton href={ROUTES.login}>Start building</CtaButton>
         </SheetClose>
       </SheetContent>
     </Sheet>

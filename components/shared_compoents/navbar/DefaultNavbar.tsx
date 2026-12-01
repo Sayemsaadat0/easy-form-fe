@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { NAV_LINKS } from '@/lib/site';
+import { NAV_LINKS, ROUTES } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import Container from '../Container';
 import CtaButton from '../CtaButton';
@@ -12,8 +12,7 @@ import MobileMenu from './MobileMenu';
 const SCROLL_THRESHOLD = 24;
 
 /**
- * Fixed navbar. Transparent with white text over the hero,
- * turns into a solid bar once the page is scrolled.
+ * Fixed navbar. Sits on the light hero, gains a border and blur once the page is scrolled.
  */
 export default function DefaultNavbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,19 +24,16 @@ export default function DefaultNavbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const onHero = !scrolled;
-
   return (
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        onHero
-          ? 'bg-transparent text-white'
-          : 'border-b border-border bg-background/85 text-foreground backdrop-blur',
+        'text-foreground backdrop-blur',
+        scrolled ? 'border-b border-border bg-background/90' : 'bg-background/60',
       )}
     >
       <Container className="flex h-20 items-center justify-between gap-6">
-        <Logo light={onHero} />
+        <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
@@ -45,10 +41,8 @@ export default function DefaultNavbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                'rounded-full px-4 py-2.5 font-mono text-xs uppercase transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
-                onHero
-                  ? 'text-white/70 hover:bg-white/10 hover:text-white'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                'rounded-full px-3 py-2.5 font-mono text-xs whitespace-nowrap uppercase transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 lg:px-4 lg:text-sm',
+                'text-muted-foreground hover:bg-muted hover:text-foreground',
               )}
             >
               {link.label}
@@ -57,10 +51,10 @@ export default function DefaultNavbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <CtaButton href="/dashboard" className="hidden h-11 md:inline-flex">
-            Get started
+          <CtaButton href={ROUTES.login} className="hidden h-11 md:inline-flex">
+            Start building
           </CtaButton>
-          <MobileMenu onHero={onHero} />
+          <MobileMenu />
         </div>
       </Container>
     </header>

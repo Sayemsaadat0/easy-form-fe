@@ -1,38 +1,68 @@
-import { CheckIcon } from 'lucide-react';
+import { Building2Icon, CheckIcon, LayoutGridIcon, SparklesIcon } from 'lucide-react';
+import Link from 'next/link';
+import { SECTION_TITLE } from '@/lib/title';
 import Container from '@/components/shared_compoents/Container';
 import CtaButton from '@/components/shared_compoents/CtaButton';
 import { cn } from '@/lib/utils';
-import SectionHeading from './SectionHeading';
 
 const PLANS = [
   {
     name: 'Starter',
+    icon: LayoutGridIcon,
+    badge: 'No credit card required',
+    description: 'Everything you need to launch your first forms and see how people respond.',
+    note: 'No obligations',
+    oldPrice: null,
     price: '$0',
-    description: 'Lorem ipsum dolor sit amet consectetur.',
-    features: ['Lorem ipsum dolor sit', 'Consectetur adipiscing', 'Sed do eiusmod tempor'],
+    unit: null,
+    meta: 'Free forever',
+    cta: 'Start for free',
+    features: [
+      '3 active forms',
+      '100 responses per month',
+      'Email notifications',
+      'Basic analytics',
+    ],
     featured: false,
   },
   {
     name: 'Pro',
-    price: '$29',
-    description: 'Ut enim ad minim veniam quis nostrud.',
+    icon: SparklesIcon,
+    badge: 'Recommended',
+    description: 'Unlimited forms, logic and integrations for teams that rely on their responses.',
+    note: 'Billed monthly',
+    oldPrice: null,
+    price: '$5',
+    unit: 'USD / month',
+    meta: 'Cancel anytime',
+    cta: 'Upgrade to Pro',
     features: [
-      'Everything in Starter',
-      'Exercitation ullamco',
-      'Laboris nisi ut aliquip',
-      'Ex ea commodo consequat',
+      'Unlimited forms and responses',
+      'Conditional logic and multi-step forms',
+      'File uploads up to 1 GB',
+      'Webhooks, Sheets and Slack',
+      'Completion and drop-off analytics',
+      '30-day money-back guarantee',
     ],
     featured: true,
   },
   {
     name: 'Business',
-    price: '$99',
-    description: 'Duis aute irure dolor in reprehenderit.',
+    icon: Building2Icon,
+    badge: 'For teams',
+    description: 'Shared workspaces, roles and priority help for teams that run many forms.',
+    note: 'Billed monthly',
+    oldPrice: null,
+    price: '$9',
+    unit: 'USD / month',
+    meta: 'Cancel anytime',
+    cta: 'Choose Business',
     features: [
       'Everything in Pro',
-      'Voluptate velit esse',
-      'Cillum dolore eu fugiat',
-      'Nulla pariatur excepteur',
+      'Team workspaces and roles',
+      'Custom domains for forms',
+      'Priority support',
+      '30-day money-back guarantee',
     ],
     featured: false,
   },
@@ -40,80 +70,93 @@ const PLANS = [
 
 export default function Subscription() {
   return (
-    <section id="subscription" className="scroll-mt-20 bg-secondary/50 py-20 lg:py-28">
-      <Container className="flex flex-col gap-12 lg:gap-16">
-        <SectionHeading
-          align="center"
-          eyebrow="Subscription"
-          title="Lorem ipsum dolor sit amet"
-          description="Sunt in culpa qui officia deserunt mollit anim id est laborum."
-        />
+    <section
+      id="subscription"
+      className="scroll-mt-20 bg-brand-lime py-20 text-brand-lime-foreground lg:py-28"
+    >
+      <Container>
+        <div className="mb-14 grid items-start gap-6 text-center lg:mb-[4.5rem] lg:grid-cols-2 lg:text-left">
+          <h2 className={SECTION_TITLE}>
+            <span className="block">Simple plans</span>
+            <span className="block">that grow with you</span>
+          </h2>
+          <p className="mx-auto max-w-[34ch] text-base lg:mx-0 lg:text-lg">
+            30-day money-back guarantee on every paid plan. Start free and upgrade when your forms
+            need more.
+          </p>
+        </div>
 
-        <div className="grid items-stretch gap-4 md:grid-cols-3">
+        <div className="grid items-stretch gap-10 lg:grid-cols-3 lg:gap-8">
           {PLANS.map((plan) => (
             <article
               key={plan.name}
-              className={cn(
-                'flex flex-col gap-8 rounded-[1.75rem] p-7',
-                plan.featured
-                  ? 'bg-brand-ink text-brand-ink-foreground md:-my-4 md:py-11'
-                  : 'bg-background text-foreground',
-              )}
+              className="flex flex-col rounded-md border-2 border-brand-ink/60 bg-card text-card-foreground shadow-[2px_2px_0_rgba(0,0,0,0.18)]"
             >
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-mono text-sm uppercase">{plan.name}</h3>
-                  {plan.featured && (
-                    <span className="rounded-full bg-brand-lime px-3 py-1 font-mono text-[0.65rem] text-brand-lime-foreground uppercase">
-                      Popular
-                    </span>
-                  )}
-                </div>
-                <p className="flex items-baseline gap-1">
-                  <span className="text-5xl font-medium tracking-tight">{plan.price}</span>
-                  <span
-                    className={cn(
-                      'text-sm',
-                      plan.featured ? 'text-white/60' : 'text-muted-foreground',
-                    )}
-                  >
-                    / month
-                  </span>
-                </p>
-                <p
+              <header
+                className={cn(
+                  'relative flex flex-wrap items-center gap-3 border-b-2 border-brand-ink/60 px-5 py-5 md:px-7',
+                  plan.featured && 'bg-primary-100 text-primary-900',
+                )}
+              >
+                <plan.icon className="size-6" aria-hidden="true" />
+                <h3 className="text-xl font-medium md:text-2xl">{plan.name}</h3>
+                <span
                   className={cn(
-                    'text-sm',
-                    plan.featured ? 'text-white/70' : 'text-muted-foreground',
+                    'absolute -top-3.5 right-5 rounded-full border-2 px-3.5 py-0.5 text-xs whitespace-nowrap',
+                    plan.featured
+                      ? 'border-brand-ink bg-brand-ink text-brand-ink-foreground'
+                      : 'border-brand-ink/60 bg-card text-card-foreground',
                   )}
                 >
-                  {plan.description}
-                </p>
+                  {plan.badge}
+                </span>
+              </header>
+
+              <div className="flex flex-1 flex-col gap-7 p-5 md:p-7">
+                <p className="max-w-[46ch] text-base">{plan.description}</p>
+
+                <div className="grid gap-1">
+                  <p className="min-h-5 text-sm text-muted-foreground">
+                    {plan.oldPrice ? <s>{plan.oldPrice}</s> : plan.note}
+                  </p>
+                  <p className="text-3xl font-medium">
+                    {plan.price}
+                    {plan.unit && (
+                      <span className="ml-2 text-base font-normal text-muted-foreground">
+                        {plan.unit}
+                      </span>
+                    )}
+                  </p>
+                  <p className="text-sm text-muted-foreground">{plan.meta}</p>
+                </div>
+
+                <div className="grid gap-3">
+                  <CtaButton href="/dashboard" variant="ink" className="w-full justify-between">
+                    {plan.cta}
+                  </CtaButton>
+                </div>
+
+                <ul className="grid gap-3.5">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3.5 text-sm">
+                      <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full border border-brand-ink/50">
+                        <CheckIcon className="size-3" aria-hidden="true" />
+                      </span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <ul className="flex flex-1 flex-col gap-3">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm">
-                    <CheckIcon
-                      className={cn(
-                        'mt-0.5 size-4 shrink-0',
-                        plan.featured ? 'text-brand-lime' : 'text-primary',
-                      )}
-                    />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <CtaButton
-                href="/dashboard"
-                variant={plan.featured ? 'lime' : 'outline'}
-                className="w-full"
-              >
-                Get {plan.name}
-              </CtaButton>
             </article>
           ))}
         </div>
+
+        <p className="mt-10 w-full text-center text-base lg:mt-12">
+          Need a custom quote? Want to talk it through first? Please{' '}
+          <Link href="/#faq" className="underline underline-offset-4">
+            contact us
+          </Link>
+        </p>
       </Container>
     </section>
   );

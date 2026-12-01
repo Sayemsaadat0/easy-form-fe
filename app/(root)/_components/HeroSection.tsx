@@ -1,40 +1,80 @@
+import Image from 'next/image';
+import { ROUTES } from '@/lib/site';
 import CtaButton from '@/components/shared_compoents/CtaButton';
+import Container from '@/components/shared_compoents/Container';
+
+/** Faint square grid that fades out toward every edge of the hero. */
+const GRID_MASK = 'radial-gradient(ellipse 62% 66% at 50% 46%, #000 0%, transparent 100%)';
+const GRID_BACKDROP: React.CSSProperties = {
+  backgroundImage:
+    'linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)',
+  backgroundSize: '44px 44px',
+  maskImage: GRID_MASK,
+  WebkitMaskImage: GRID_MASK,
+};
+
+function FloatingChip({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <p
+      aria-hidden="true"
+      className={`absolute rounded-xl bg-card px-3 py-2 font-mono text-xs font-medium text-card-foreground shadow-lg ring-1 ring-border ${className ?? ''}`}
+    >
+      {children}
+    </p>
+  );
+}
 
 export default function HeroSection() {
   return (
-    <section id="hero">
-      <div className="sky-backdrop relative flex min-h-svh flex-col overflow-hidden px-4 pt-28 sm:px-6 lg:px-8 lg:pt-32">
-        <div className="mx-auto my-auto max-w-4xl text-center">
-          <p className="mx-auto mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full bg-white/15 px-4 py-1.5 font-mono text-xs text-white ring-1 ring-white/25 backdrop-blur-sm">
-            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-brand-lime" />
-            Beta — Lorem ipsum dolor sit amet
-          </p>
-
-          <h1 className="text-4xl leading-none tracking-tight text-balance text-white capitalize sm:text-5xl lg:text-7xl">
-            <span className="block font-light">
-              Lorem <span className="italic">ipsum dolor </span>sit amet consectetur
-            </span>
+    <section id="hero" className="relative isolate overflow-hidden pt-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={GRID_BACKDROP}
+      />
+      <Container className="grid items-end gap-6 lg:min-h-[min(40rem,calc(100svh-5rem))] lg:grid-cols-2 lg:gap-10">
+        <div className="flex flex-col items-center gap-6 pt-12 pb-4 text-center lg:items-start lg:self-center lg:pt-0 lg:pb-16 lg:text-left">
+          <h1 className="text-4xl leading-[1.1] font-light tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            Build forms people <span className="italic">actually</span> finish
           </h1>
-
-          <p className="mx-auto mt-7 max-w-xl text-base text-pretty text-white/80">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua.
+          <p className="mx-auto max-w-md lg:mx-0 text-base text-pretty text-muted-foreground lg:text-lg">
+            Drag, drop and publish a form in minutes. Collect responses, send them to your tools and
+            see exactly where people drop off.
           </p>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <CtaButton href="/#overview" variant="glass">
-              Lorem ipsum
+          <div className="flex flex-nowrap justify-center gap-2 sm:gap-3 lg:justify-start">
+            <CtaButton
+              href={ROUTES.login}
+              variant="ink"
+              className="h-10 px-4 pr-1.5 text-xs sm:h-12 sm:px-6 sm:pr-2 sm:text-sm"
+            >
+              Start building
             </CtaButton>
-            <CtaButton href="/dashboard">Dolor sit amet</CtaButton>
+            <CtaButton
+              href="/#subscription"
+              variant="outline"
+              className="h-10 px-4 text-xs sm:h-12 sm:px-6 sm:text-sm"
+            >
+              View pricing
+            </CtaButton>
           </div>
         </div>
 
-        {/* Dashboard preview placeholder. Replace with the real dashboard UI later. */}
-        <div
-          aria-hidden="true"
-          className="mx-auto mt-16 h-64 w-full max-w-5xl rounded-t-[1.75rem] border border-b-0 border-white/60 bg-white/10 backdrop-blur-sm sm:h-80 lg:mt-20 lg:h-96"
-        />
-      </div>
+        <div className="relative flex h-88 items-end justify-center sm:h-108 lg:h-[min(34rem,calc(100svh-7rem))]">
+          <Image
+            src="/hero-mockup.png"
+            alt="A phone showing the Easy Form app held in one hand"
+            width={686}
+            height={957}
+            preload
+            sizes="(min-width: 1024px) 40vw, 80vw"
+            className="fade-edges h-full w-auto max-w-full object-contain object-bottom"
+          />
+          <FloatingChip className="hidden top-10 left-6 sm:block lg:top-48 lg:-left-12">
+            Completion rate ↗
+          </FloatingChip>
+          <FloatingChip className="top-32 right-0 sm:right-6">New response</FloatingChip>
+        </div>
+      </Container>
     </section>
   );
 }
