@@ -52,7 +52,7 @@ const FAQS = [
 
 export default function Faq() {
   return (
-    <section id="faq" className="scroll-mt-20 py-20 lg:py-28">
+    <section id="faq" className="scroll-mt-20 bg-secondary py-20 lg:py-28">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <h2 className={`${SECTION_TITLE} text-center lg:text-left`}>
           <span className="block">Have more</span>

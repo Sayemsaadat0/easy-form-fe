@@ -29,11 +29,11 @@ export default function HeroSection() {
     <section id="hero" className="relative isolate overflow-hidden pt-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-40"
         style={GRID_BACKDROP}
       />
-      <Container className="grid items-end gap-6 lg:min-h-[min(40rem,calc(100svh-5rem))] lg:grid-cols-2 lg:gap-10">
-        <div className="flex flex-col items-center gap-6 pt-12 pb-4 text-center lg:items-start lg:self-center lg:pt-0 lg:pb-16 lg:text-left">
+      <Container className="grid items-end gap-6 min-h-[34rem] sm:min-h-[40rem] lg:min-h-[max(46rem,calc(100svh-5rem))] lg:grid-cols-2 lg:gap-10">
+        <div className="flex flex-col items-center gap-6 pt-14 pb-4 sm:pt-20 text-center lg:items-start lg:self-center lg:pt-0 lg:pb-16 lg:text-left">
           <h1 className="text-4xl leading-[1.1] font-light tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Build forms people <span className="italic">actually</span> finish
           </h1>
@@ -59,7 +59,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative flex h-88 items-end justify-center sm:h-108 lg:h-[min(34rem,calc(100svh-7rem))]">
+        <div className="relative flex h-96 items-end justify-center sm:h-120 lg:h-[max(40rem,calc(100svh-7rem))]">
           <Image
             src="/hero-mockup.png"
             alt="A phone showing the Easy Form app held in one hand"

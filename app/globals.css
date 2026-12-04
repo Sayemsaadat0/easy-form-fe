@@ -5,6 +5,25 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --animate-drift: drift var(--drift-duration, 70s) linear infinite;
+  --animate-drift-reverse: drift-reverse var(--drift-duration, 70s) linear infinite;
+
+  /* The strip holds three copies, so one loop moves by a third of its width. */
+  @keyframes drift {
+    to {
+      transform: translateX(-33.3333%);
+    }
+  }
+
+  @keyframes drift-reverse {
+    from {
+      transform: translateX(-33.3333%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
@@ -175,6 +194,10 @@
   html {
     @apply scroll-smooth font-sans;
   }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
   body {
     @apply bg-background text-foreground;
   }
@@ -207,4 +230,9 @@
     linear-gradient(to bottom, #000 86%, transparent),
     linear-gradient(to right, #000 90%, transparent);
   mask-composite: intersect;
+}
+
+/** Fades a horizontally scrolling strip out toward both sides. */
+@utility fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }

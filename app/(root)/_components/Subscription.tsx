@@ -72,7 +72,7 @@ export default function Subscription() {
   return (
     <section
       id="subscription"
-      className="scroll-mt-20 bg-brand-lime py-20 text-brand-lime-foreground lg:py-28"
+      className="scroll-mt-20 bg-brand-ink py-20 text-brand-ink-foreground lg:py-28"
     >
       <Container>
         <div className="mb-14 grid items-start gap-6 text-center lg:mb-[4.5rem] lg:grid-cols-2 lg:text-left">
@@ -90,11 +90,11 @@ export default function Subscription() {
           {PLANS.map((plan) => (
             <article
               key={plan.name}
-              className="flex flex-col rounded-md border-2 border-brand-ink/60 bg-card text-card-foreground shadow-[2px_2px_0_rgba(0,0,0,0.18)]"
+              className="flex flex-col rounded-3xl border-2 border-brand-ink/60 bg-card text-card-foreground shadow-[2px_2px_0_rgba(0,0,0,0.18)]"
             >
               <header
                 className={cn(
-                  'relative flex flex-wrap items-center gap-3 border-b-2 border-brand-ink/60 px-5 py-5 md:px-7',
+                  'relative flex flex-wrap items-center gap-3 rounded-t-[calc(var(--radius-3xl)-2px)] border-b-2 border-brand-ink/60 px-6 py-5 md:px-8',
                   plan.featured && 'bg-primary-100 text-primary-900',
                 )}
               >
@@ -102,9 +102,9 @@ export default function Subscription() {
                 <h3 className="text-xl font-medium md:text-2xl">{plan.name}</h3>
                 <span
                   className={cn(
-                    'absolute -top-3.5 right-5 rounded-full border-2 px-3.5 py-0.5 text-xs whitespace-nowrap',
+                    'absolute -top-3.5 right-8 rounded-full border-2 px-3.5 py-0.5 text-xs whitespace-nowrap',
                     plan.featured
-                      ? 'border-brand-ink bg-brand-ink text-brand-ink-foreground'
+                      ? 'border-brand-lime bg-brand-lime text-brand-lime-foreground'
                       : 'border-brand-ink/60 bg-card text-card-foreground',
                   )}
                 >
@@ -112,7 +112,7 @@ export default function Subscription() {
                 </span>
               </header>
 
-              <div className="flex flex-1 flex-col gap-7 p-5 md:p-7">
+              <div className="flex flex-1 flex-col gap-7 p-6 md:p-8">
                 <p className="max-w-[46ch] text-base">{plan.description}</p>
 
                 <div className="grid gap-1">

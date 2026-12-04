@@ -1,106 +1,144 @@
+import { MousePointer2Icon, PlusIcon, ZapIcon } from 'lucide-react';
 import Container from '@/components/shared_compoents/Container';
-import SectionHeading from './SectionHeading';
+import { SECTION_TITLE } from '@/lib/title';
+import { cn } from '@/lib/utils';
+import BenefitTabs, { type BenefitItem } from './BenefitTabs';
+
+/** White UI panel that holds each benefit's illustration. */
+function Panel({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      className={cn(
+        'relative grid gap-3 rounded-2xl bg-card p-5 text-card-foreground shadow-md',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
 
 function BuilderVisual() {
   return (
-    <div className="relative flex h-full min-h-64 flex-col justify-center gap-3 rounded-2xl bg-primary-100 p-6 dark:bg-primary-950">
-      {['Full name', 'Work email'].map((label) => (
-        <div key={label} className="rounded-xl bg-card p-3 shadow-sm">
-          <p className="mb-2 font-mono text-[0.7rem] text-muted-foreground">{label}</p>
-          <div className="h-3 rounded bg-muted" />
+    <Panel>
+      <div className="flex items-center justify-between">
+        <p className="text-sm font-medium">Sign-up form</p>
+        <span className="flex items-center gap-1 rounded-full bg-brand-ink px-2.5 py-1 text-[0.65rem] font-medium text-brand-ink-foreground">
+          <MousePointer2Icon className="size-3" />
+          Drag field
+        </span>
+      </div>
+      {[
+        ['Full name', 'Jane Cooper'],
+        ['Work email', 'jane@acme.com'],
+      ].map(([label, value]) => (
+        <div key={label} className="grid gap-1.5">
+          <p className="text-xs font-medium">{label}</p>
+          <p className="rounded-lg bg-muted px-3 py-2.5 text-xs text-muted-foreground">{value}</p>
         </div>
       ))}
-      <div className="rounded-xl border-2 border-dashed border-primary-400 p-3 text-center font-mono text-xs text-primary-700 dark:text-primary-300">
+      <p className="flex items-center justify-center gap-1.5 rounded-lg bg-primary-100 py-3 text-xs font-medium text-primary-900">
+        <PlusIcon className="size-3.5" />
         Drop a field here
-      </div>
-      <p className="absolute top-4 right-4 rounded-lg bg-card px-3 py-2 font-mono text-xs shadow-md">
-        + Drag field
       </p>
-    </div>
+    </Panel>
   );
 }
 
 function LogicVisual() {
   return (
-    <div className="relative flex h-full min-h-64 flex-col items-center justify-center gap-3 rounded-2xl bg-pistachio-100 p-6 text-pistachio-900 dark:bg-pistachio-900 dark:text-pistachio-100">
-      <p className="rounded-xl bg-card px-4 py-3 font-mono text-xs text-card-foreground shadow-sm">
-        Plan is “Team”
+    <Panel className="justify-items-center gap-0 py-6">
+      <span className="mb-4 flex w-full items-center justify-between">
+        <span className="text-sm font-medium">Logic</span>
+        <span className="flex items-center gap-1 rounded-full bg-brand-lime px-2.5 py-1 text-[0.65rem] font-medium text-brand-lime-foreground">
+          <ZapIcon className="size-3" />
+          On
+        </span>
+      </span>
+      <p className="w-full rounded-xl bg-muted px-4 py-3 text-xs">
+        <span className="mr-2 font-mono text-[0.65rem] text-muted-foreground">IF</span>
+        Plan is <span className="font-medium">Team</span>
       </p>
-      <span aria-hidden="true" className="h-6 w-px bg-current" />
-      <p className="rounded-xl bg-brand-ink px-4 py-3 font-mono text-xs text-brand-ink-foreground">
-        Show “Seats” field
+      <span aria-hidden="true" className="h-5 w-px bg-muted-foreground/40" />
+      <p className="w-full rounded-xl bg-brand-ink px-4 py-3 text-xs text-brand-ink-foreground">
+        <span className="mr-2 font-mono text-[0.65rem] opacity-60">THEN</span>
+        Show <span className="font-medium">Seats</span> field
       </p>
-      <p className="absolute top-4 right-4 rounded-lg bg-card px-3 py-2 font-mono text-xs text-card-foreground shadow-md">
-        Logic on
+      <span aria-hidden="true" className="h-5 w-px bg-muted-foreground/40" />
+      <p className="w-full rounded-xl bg-muted px-4 py-3 text-xs text-muted-foreground">
+        Otherwise skip to <span className="font-medium text-card-foreground">Submit</span>
       </p>
-    </div>
+    </Panel>
   );
 }
+
+const BARS = [38, 52, 46, 70, 64, 88] as const;
 
 function AnalyticsVisual() {
-  const bars = [38, 52, 46, 70, 64, 88];
   return (
-    <div className="relative flex h-full min-h-64 items-end gap-3 rounded-2xl bg-secondary p-6 pt-16">
-      {bars.map((height, index) => (
-        <span
-          key={height}
-          aria-hidden="true"
-          style={{ height: `${height}%` }}
-          className={`flex-1 rounded-t-lg ${index === bars.length - 1 ? 'bg-primary' : 'bg-primary-200 dark:bg-primary-900'}`}
-        />
-      ))}
-      <p className="absolute top-4 right-4 rounded-lg bg-card px-3 py-2 font-mono text-xs shadow-md">
-        Completion rate
-      </p>
-    </div>
+    <Panel>
+      <div className="flex items-end justify-between">
+        <div>
+          <p className="text-xs text-muted-foreground">Completion rate</p>
+          <p className="text-3xl leading-tight font-medium">87%</p>
+        </div>
+        <p className="font-mono text-[0.65rem] text-muted-foreground">Last 6 weeks</p>
+      </div>
+      <div className="flex h-28 items-end gap-2.5">
+        {BARS.map((height, index) => (
+          <span
+            key={index}
+            style={{ height: `${height}%` }}
+            className={cn(
+              'flex-1 rounded-md',
+              index === BARS.length - 1 ? 'bg-primary-600' : 'bg-primary-200',
+            )}
+          />
+        ))}
+      </div>
+    </Panel>
   );
 }
 
-const BENEFITS = [
+const BENEFITS: readonly BenefitItem[] = [
   {
     title: 'Build in minutes, not days',
     text: 'Drag fields onto the page, reorder them and preview on any screen. Publish with one link, no code and no developer.',
+    points: ['Drag-and-drop builder', 'Live phone and desktop preview', 'One-link publishing'],
+    backdrop: 'bg-primary-100 dark:bg-primary-950',
     visual: <BuilderVisual />,
   },
   {
     title: 'Ask only what matters',
     text: 'Show or skip questions based on earlier answers. Shorter paths and clear validation mean fewer people give up halfway.',
+    points: ['Conditional logic', 'Clear validation', 'Shorter paths'],
+    backdrop: 'bg-pistachio-100 dark:bg-pistachio-900',
     visual: <LogicVisual />,
   },
   {
     title: 'See where people drop off',
     text: 'Track views, starts and completions for every form, then fix the field that loses the most responses.',
+    points: ['Views, starts and completions', 'Field-level drop-off', 'Weekly trends'],
+    backdrop: 'bg-brand-ink',
     visual: <AnalyticsVisual />,
   },
-] as const;
+];
 
-/** Benefit cards stack on top of each other while scrolling. */
 export default function Overview() {
   return (
-    <section id="overview" className="scroll-mt-20 bg-secondary/50 py-20 lg:py-28">
-      <Container className="flex flex-col gap-12 lg:gap-16">
-        <SectionHeading
-          align="center"
-          eyebrow="Benefits"
-          title={['Collect better data', 'with every form.']}
-        />
-        <div className="flex flex-col gap-10 lg:gap-14">
-          {BENEFITS.map((benefit, index) => (
-            <article
-              key={benefit.title}
-              style={{ '--i': index, zIndex: index + 1 } as React.CSSProperties}
-              className="sticky top-[calc(6rem+var(--i)*1.25rem)] grid gap-6 rounded-[1.75rem] border bg-card p-5 shadow-[0_-12px_28px_rgba(0,0,0,0.06)] md:grid-cols-2 md:items-center md:gap-12 md:p-8 lg:min-h-[28rem] even:md:[&>div:last-child]:order-first"
-            >
-              <div className="flex flex-col gap-4 md:px-6">
-                <h3 className="text-2xl leading-tight font-medium tracking-tight lg:text-3xl">
-                  {benefit.title}
-                </h3>
-                <p className="max-w-[42ch] text-base text-muted-foreground">{benefit.text}</p>
-              </div>
-              <div className="h-full">{benefit.visual}</div>
-            </article>
-          ))}
+    <section id="overview" className="scroll-mt-20 bg-secondary py-20 lg:py-28">
+      <Container className="flex flex-col gap-10 lg:gap-14">
+        <div className="flex flex-col items-start gap-6">
+          <p className="flex items-center gap-2 font-mono text-xs tracking-wide text-muted-foreground uppercase">
+            <span aria-hidden="true" className="size-1.5 bg-brand-ink" />
+            Benefits
+          </p>
+          <h2 className={cn(SECTION_TITLE, 'text-balance')}>
+            <span className="block">Collect better data</span>
+            <span className="block text-muted-foreground">with every form.</span>
+          </h2>
         </div>
+
+        <BenefitTabs items={BENEFITS} />
       </Container>
     </section>
   );
